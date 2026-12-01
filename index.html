@@ -3,12 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
     <title>Armin Karim Zadeh | آرمین کریم زاده</title>
     <!-- فراخوانی فونت وزیرمتن از گوگل فونت -->
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- آیکون‌های شبکه اجتماعی -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* رنگ‌ها به‌صورت متغیر؛ تم به‌طور خودکار از تنظیمات دستگاه (اندروید، ویندوز، آیفون، مک) گرفته می‌شود */
+        :root {
+            color-scheme: light dark;
+            --page-bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0,0,0,0.08);
+            --skills-color: #334155;
+            --link-color: #0d9488;
+            --project-bg: #ffffff;
+            --project-border: #e2e8f0;
+            --project-text: #0f172a;
+            --project-hover-bg: #f0fdfa;
+            --project-hover-shadow: rgba(13, 148, 136, 0.08);
+            --footer-color: #64748b;
+            --hero-from: #0d9488;
+            --hero-to: #06b6d4;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page-bg: #0b1120;
+                --card-bg: #1e293b;
+                --card-shadow: rgba(0,0,0,0.5);
+                --skills-color: #cbd5e1;
+                --link-color: #2dd4bf;
+                --project-bg: #273449;
+                --project-border: #334155;
+                --project-text: #f1f5f9;
+                --project-hover-bg: #12383a;
+                --project-hover-shadow: rgba(45, 212, 191, 0.15);
+                --footer-color: #94a3b8;
+                --hero-from: #0f766e;
+                --hero-to: #0e7490;
+            }
+        }
         * {
             box-sizing: border-box;
             margin: 0;
@@ -18,7 +56,7 @@
         }
 
         body {
-            background-color: #f4f6f9;
+            background-color: var(--page-bg);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -27,7 +65,7 @@
 
         /* هدر سبز آبی خوش‌رنگ بالای صفحه */
         .hero-bg {
-            background: linear-gradient(135deg, #0d9488 0%, #06b6d4 100%);
+            background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
             width: 100%;
             padding: 40px 20px 70px 20px;
             display: flex;
@@ -62,13 +100,13 @@
 
         /* کارت اصلی محتوا */
         .card {
-            background: white;
+            background: var(--card-bg);
             width: 90%;
             max-width: 500px;
             margin-top: -30px;
             border-radius: 24px;
             padding: 30px 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 25px var(--card-shadow);
             text-align: center;
             margin-bottom: 30px;
         }
@@ -76,7 +114,7 @@
         .skills {
             font-size: 1.1rem;
             font-weight: 600;
-            color: #334155;
+            color: var(--skills-color);
             line-height: 1.8;
             margin-bottom: 25px;
         }
@@ -90,7 +128,7 @@
         }
 
         .social-links a {
-            color: #0d9488;
+            color: var(--link-color);
             font-size: 1.5rem;
             transition: transform 0.2s;
         }
@@ -101,13 +139,13 @@
 
         /* دکمه‌های پروژه‌ها */
         .project-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: var(--project-bg);
+            border: 1px solid var(--project-border);
             border-radius: 16px;
             padding: 18px 20px;
             margin-bottom: 12px;
             text-decoration: none;
-            color: #0f172a;
+            color: var(--project-text);
             font-weight: 600;
             font-size: 1.05rem;
             display: flex;
@@ -118,15 +156,15 @@
         }
 
         .project-card:hover {
-            border-color: #0d9488;
-            background: #f0fdfa;
-            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+            border-color: var(--link-color);
+            background: var(--project-hover-bg);
+            box-shadow: 0 4px 12px var(--project-hover-shadow);
         }
 
         /* استایل پاورقی (Footer) */
         .footer {
             text-align: center;
-            color: #64748b;
+            color: var(--footer-color);
             font-size: 0.9rem;
             margin-bottom: 30px;
             line-height: 1.6;
@@ -165,9 +203,9 @@
             <span>📐 ترسیم دیاگرام سیم‌پیچی</span>
         </a>
 
-        <!-- دکمه پروژه دوم: ماشین‌حساب سود کالا -->
+        <!-- دکمه پروژه دوم: ماشین‌حساب قیمت کالا -->
         <a href="https://arminkz79.github.io/product-profit-calculation/" class="project-card" target="_blank">
-            <span>*️⃣ ماشین‌حساب سود کالا</span>
+            <span>*️⃣ ماشین‌حساب قیمت کالا</span>
         </a>
 
         <!-- دکمه پروژه سوم: محاسبه مالیات -->
